@@ -7,8 +7,8 @@ import { GoogleAnalytics } from '@next/third-parties/google'
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Whatsapp Analyzer",
-  description: "Analyze your whatsapp chat",
+  title: "ChatSight · WhatsApp Chat Analyzer",
+  description: "Upload an exported WhatsApp chat and see who talks most, when, and how the conversation flows.",
 };
 
 export default function RootLayout({

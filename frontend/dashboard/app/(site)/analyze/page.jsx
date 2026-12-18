@@ -61,12 +61,12 @@ export default function Analytics() {
         <ol className="list-decimal list-inside mt-4 text-lg">
           <li>Open WhatsApp on your phone.</li>
           <li>Navigate to the chat you wish to export.</li>
-          <li>Tap the three dots in the top right corner and select &aposMore&apos.</li>
-          <li>Tap &aposExport chat&apos.</li>
-          <li>Choose &aposWITHOUT MEDIA&apos for a quicker export.</li>
+          <li>Tap the three dots in the top right corner and select &apos;More&apos;.</li>
+          <li>Tap &apos;Export chat&apos;.</li>
+          <li>Choose &apos;WITHOUT MEDIA&apos; for a quicker export.</li>
           <li>Email the chat to yourself or save it to a cloud service.</li>
           <li>Download the chat file to your computer.</li>
-          <li>Use the &aposUpload&apos button above to select and upload your chat file.</li>
+          <li>Use the &apos;Upload&apos; button above to select and upload your chat file.</li>
         </ol>
       </div>
     </main>

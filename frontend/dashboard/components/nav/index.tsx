@@ -30,8 +30,8 @@ export default function Navbar() {
              md:pt-0"
          >
            <li>
-             <a className="md:p-4 py-2 block hover:text-purple-400" href="#"
-               >About</a
+             <a className="md:p-4 py-2 block hover:text-purple-400" href="https://www.ashuj.com" target="_blank" rel="noopener noreferrer"
+               >Made by Ashutosh</a
              >
            </li>
 
