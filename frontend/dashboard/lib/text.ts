@@ -87,7 +87,7 @@ export function domainOf(url: string): string | null {
 
 /* ---------------- tokens ---------------- */
 
-const WORD_RE = /[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N}'’]*/gu;
+const WORD_RE = /[\p{L}\p{N}][\p{L}\p{M}\p{N}'’]*/gu;
 
 /** lowercase word tokens (keeps stopwords), URLs removed */
 export function tokenize(text: string): string[] {
@@ -96,7 +96,7 @@ export function tokenize(text: string): string[] {
   if (!m) return [];
   const out: string[] = [];
   for (let w of m) {
-    w = w.replace(/’/g, "'").replace(/'+$/, "");
+    w = w.replace(/[\uFE00-\uFE0F\u200D]/g, "").replace(/’/g, "'").replace(/'+$/, "");
     if (w) out.push(w);
   }
   return out;
