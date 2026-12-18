@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# ChatSight
 
-## Getting Started
+ChatSight turns an exported WhatsApp chat into an interactive dashboard: who talks most, when, how fast people reply, streaks, heatmaps, words, emojis, links, search, a "Wrapped" story and a shareable stats card.
 
-First, run the development server:
+**Private by design.** Parsing, statistics and AI all run in your browser. The chat file is never uploaded anywhere.
 
+## Features
+- Parser for Android and iPhone exports (`.txt` or `.zip`), 12h/24h clocks, day-first and month-first dates, multi-line messages, media, deleted and edited messages, 1:1 and group chats.
+- 40+ statistics computed in a Web Worker: reply times, conversation starters and enders, double texts, late-night messages, streaks, longest silence, calendar and weekday-by-hour heatmaps, monthly keywords (TF-IDF), top words, phrases, emojis and sites.
+- Full-text search with context and a word-trend chart.
+- On-device AI (free, open models, downloaded once and cached by the browser):
+  - Sentiment over time: `Xenova/distilbert-base-multilingual-cased-sentiments-student` (transformers.js)
+  - Emotions: `MicahB/emotion_text_classifier`
+  - Topics: `Xenova/all-MiniLM-L6-v2` embeddings + k-means
+  - Ask your chat and an AI story: small instruct models (Qwen2.5, Llama 3.2) through WebLLM on WebGPU, with BM25 retrieval over the chat
+- Wrapped story mode, PNG share card (no message text), JSON export.
+
+## Run locally
 ```bash
+cd frontend/dashboard
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Open http://localhost:3000 and pick "Try a demo chat" to use the bundled fictional chat.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
+- `lib/` parser, stats, search, AI clients and Web Workers (`lib/workers/`)
+- `components/` landing, dashboard sections, charts (custom SVG), AI Lab, Wrapped, share card
+- `app/` Next.js app router pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The `backend/` folder holds the original Flask API; the current app no longer needs it.
