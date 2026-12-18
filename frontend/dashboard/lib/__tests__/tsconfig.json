@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "es2020",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "lib": ["es2022", "dom"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": ["node", "react"],
+    "rootDir": "..",
+    "outDir": "/tmp/chatsight-test"
+  },
+  "files": ["core.test.ts", "ai.test.ts"]
+}
